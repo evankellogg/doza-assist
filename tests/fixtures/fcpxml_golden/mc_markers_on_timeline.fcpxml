@@ -29,10 +29,7 @@
                         <mc-clip ref="r4" offset="0s" name="multicam" duration="240000/24000s">
                             <mc-source angleID="vid-angle-1" srcEnable="video"/>
                             <mc-source angleID="aud-angle-1" srcEnable="audio"/>
-                            <marker start="48048/24000s" duration="1001/24000s" value="Hook" completed="1"/>
-                            <marker start="144144/24000s" duration="1001/24000s" value="Beat"/>
-                            <marker start="204204/24000s" duration="1001/24000s" value="Followup?" completed="0" note="check"/>
-                        </mc-clip>
+                        <marker start="48048/24000s" duration="1001/24000s" value="Hook" completed="1"/><marker start="144144/24000s" duration="1001/24000s" value="Beat"/><marker start="204204/24000s" duration="1001/24000s" value="Followup?" completed="0" note="check"/></mc-clip>
                     </spine>
                 </sequence>
             </project>

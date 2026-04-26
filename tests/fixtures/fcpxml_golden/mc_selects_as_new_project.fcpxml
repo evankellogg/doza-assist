@@ -2,46 +2,46 @@
 <!DOCTYPE fcpxml>
 
 <fcpxml version="1.14">
-  <resources>
-    <format id="r1" name="FFVideoFormat1080p2398" frameDuration="1001/24000s" width="1920" height="1080"/>
-    <asset id="r2" name="VideoAngle" start="0s" duration="240000/24000s" hasVideo="1" videoSources="1">
-      <media-rep kind="original-media" src="file:///tmp/doza-test/video.mov"/>
-    </asset>
-    <asset id="r3" name="AudioAngle" start="0s" duration="240000/24000s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">
-      <media-rep kind="original-media" src="file:///tmp/doza-test/audio.wav"/>
-    </asset>
-    <media id="r4" name="Multicam">
-      <multicam format="r1">
-        <mc-angle name="Video" angleID="vid-angle-1">
-          <asset-clip ref="r2" offset="0s" duration="240000/24000s"/>
-        </mc-angle>
-        <mc-angle name="Audio" angleID="aud-angle-1">
-          <asset-clip ref="r3" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
-        </mc-angle>
-      </multicam>
-    </media>
-  </resources>
-  <library location="file:///tmp/doza-test/Library.fcpbundle/">
-    <event name="Doza Test Event">
-      <project name="Doza Selects (Test)">
-        <sequence format="r1" duration="144144/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
-          <spine>
-            <mc-clip ref="r4" offset="0s" name="Hook" start="48048/24000s" duration="72072/24000s">
-              <mc-source angleID="vid-angle-1" srcEnable="video"/>
-              <mc-source angleID="aud-angle-1" srcEnable="audio"/>
-            </mc-clip>
-            <mc-clip ref="r4" offset="72072/24000s" name="Beat" start="144144/24000s" duration="48048/24000s">
-              <mc-source angleID="vid-angle-1" srcEnable="video"/>
-              <mc-source angleID="aud-angle-1" srcEnable="audio"/>
-            </mc-clip>
-            <mc-clip ref="r4" offset="120120/24000s" name="Followup?" start="204204/24000s" duration="24024/24000s">
-              <note>check</note>
-              <mc-source angleID="vid-angle-1" srcEnable="video"/>
-              <mc-source angleID="aud-angle-1" srcEnable="audio"/>
-            </mc-clip>
-          </spine>
-        </sequence>
-      </project>
-    </event>
-  </library>
+    <resources>
+        <format id="r1" name="FFVideoFormat1080p2398" frameDuration="1001/24000s" width="1920" height="1080"/>
+        <asset id="r2" name="VideoAngle" start="0s" duration="240000/24000s" hasVideo="1" videoSources="1">
+            <media-rep kind="original-media" src="file:///tmp/doza-test/video.mov"/>
+        </asset>
+        <asset id="r3" name="AudioAngle" start="0s" duration="240000/24000s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">
+            <media-rep kind="original-media" src="file:///tmp/doza-test/audio.wav"/>
+        </asset>
+        <media id="r4" name="Multicam">
+            <multicam format="r1">
+                <mc-angle name="Video" angleID="vid-angle-1">
+                    <asset-clip ref="r2" offset="0s" duration="240000/24000s"/>
+                </mc-angle>
+                <mc-angle name="Audio" angleID="aud-angle-1">
+                    <asset-clip ref="r3" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                </mc-angle>
+            </multicam>
+        </media>
+    </resources>
+    <library location="file:///tmp/doza-test/Library.fcpbundle/">
+  <event name="Doza Test Event">
+    <project name="Doza Selects (Test)">
+      <sequence format="r1" duration="144144/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+        <spine>
+          <mc-clip ref="r4" offset="0s" name="Hook" start="48048/24000s" duration="72072/24000s">
+            <mc-source angleID="vid-angle-1" srcEnable="video"/>
+            <mc-source angleID="aud-angle-1" srcEnable="audio"/>
+          </mc-clip>
+          <mc-clip ref="r4" offset="72072/24000s" name="Beat" start="144144/24000s" duration="48048/24000s">
+            <mc-source angleID="vid-angle-1" srcEnable="video"/>
+            <mc-source angleID="aud-angle-1" srcEnable="audio"/>
+          </mc-clip>
+          <mc-clip ref="r4" offset="120120/24000s" name="Followup?" start="204204/24000s" duration="24024/24000s">
+            <note>check</note>
+            <mc-source angleID="vid-angle-1" srcEnable="video"/>
+            <mc-source angleID="aud-angle-1" srcEnable="audio"/>
+          </mc-clip>
+        </spine>
+      </sequence>
+    </project>
+  </event>
+</library>
 </fcpxml>

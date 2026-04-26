@@ -18,10 +18,7 @@
                             <sync-source sourceID="storyline">
                                 <audio-role-source role="dialogue.dialogue-1" active="1"/>
                             </sync-source>
-                            <marker start="48048/24000s" duration="1001/24000s" value="Hook" completed="1"/>
-                            <marker start="144144/24000s" duration="1001/24000s" value="Beat"/>
-                            <marker start="204204/24000s" duration="1001/24000s" value="Followup?" completed="0" note="check"/>
-                        </sync-clip>
+                        <marker start="48048/24000s" duration="1001/24000s" value="Hook" completed="1"/><marker start="144144/24000s" duration="1001/24000s" value="Beat"/><marker start="204204/24000s" duration="1001/24000s" value="Followup?" completed="0" note="check"/></sync-clip>
                     </spine>
                 </sequence>
             </project>

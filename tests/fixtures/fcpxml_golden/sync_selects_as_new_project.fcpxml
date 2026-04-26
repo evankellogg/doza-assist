@@ -9,32 +9,30 @@
         </asset>
     </resources>
     <library location="file:///tmp/doza-test/Library.fcpbundle/">
-        <event name="Doza Sync Event">
-            <project name="Doza Selects (Sync)">
-                <sequence format="r1" duration="144144/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
-                    <spine>
-                        <sync-clip offset="0s" duration="72072/24000s" name="Hook" start="48048/24000s">
+  <event name="Doza Sync Event">
+    <project name="Doza Selects (Sync)">
+      <sequence format="r1" duration="144144/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+        <spine><sync-clip offset="0s" duration="72072/24000s" name="Hook" start="48048/24000s">
                             <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
                             <sync-source sourceID="storyline">
                                 <audio-role-source role="dialogue.dialogue-1" active="1"/>
                             </sync-source>
                         </sync-clip>
-                        <sync-clip offset="72072/24000s" duration="48048/24000s" name="Beat" start="144144/24000s">
+                    <sync-clip offset="72072/24000s" duration="48048/24000s" name="Beat" start="144144/24000s">
                             <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
                             <sync-source sourceID="storyline">
                                 <audio-role-source role="dialogue.dialogue-1" active="1"/>
                             </sync-source>
                         </sync-clip>
-                        <sync-clip offset="120120/24000s" duration="24024/24000s" name="Followup?" start="204204/24000s">
-                            <note>check</note>
-                            <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                    <sync-clip offset="120120/24000s" duration="24024/24000s" name="Followup?" start="204204/24000s">
+                            <note>check</note><asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
                             <sync-source sourceID="storyline">
                                 <audio-role-source role="dialogue.dialogue-1" active="1"/>
                             </sync-source>
                         </sync-clip>
                     </spine>
-                </sequence>
-            </project>
-        </event>
-    </library>
+      </sequence>
+    </project>
+  </event>
+</library>
 </fcpxml>
