@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+
+<fcpxml version="1.14">
+    <resources>
+        <format id="r1" name="FFVideoFormat1080p2398" frameDuration="1001/24000s" width="1920" height="1080"/>
+        <asset id="r2" name="VideoAngle" start="0s" duration="240000/24000s" hasVideo="1" videoSources="1">
+            <media-rep kind="original-media" src="file:///tmp/doza-test/video.mov"/>
+        </asset>
+        <asset id="r3" name="AudioAngle" start="0s" duration="240000/24000s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">
+            <media-rep kind="original-media" src="file:///tmp/doza-test/audio.wav"/>
+        </asset>
+        <media id="r4" name="Multicam">
+            <multicam format="r1">
+                <mc-angle name="Video" angleID="vid-angle-1">
+                    <asset-clip ref="r2" offset="0s" duration="240000/24000s"/>
+                </mc-angle>
+                <mc-angle name="Audio" angleID="aud-angle-1">
+                    <asset-clip ref="r3" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                </mc-angle>
+            </multicam>
+        </media>
+    </resources>
+    <library location="file:///tmp/doza-test/Library.fcpbundle/">
+        <event name="Test Event">
+            <project name="Test Multicam Project - Doza Notes">
+                <sequence format="r1" duration="240000/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+                    <spine>
+                        <mc-clip ref="r4" offset="0s" name="multicam" duration="240000/24000s">
+                            <mc-source angleID="vid-angle-1" srcEnable="video"/>
+                            <mc-source angleID="aud-angle-1" srcEnable="audio"/>
+                            <marker start="48048/24000s" duration="1001/24000s" value="Hook" completed="1"/>
+                            <marker start="144144/24000s" duration="1001/24000s" value="Beat"/>
+                            <marker start="204204/24000s" duration="1001/24000s" value="Followup?" completed="0" note="check"/>
+                        </mc-clip>
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+
+</fcpxml>

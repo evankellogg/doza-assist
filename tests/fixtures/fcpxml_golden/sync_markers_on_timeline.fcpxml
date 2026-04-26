@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+
+<fcpxml version="1.14">
+    <resources>
+        <format id="r1" name="FFVideoFormat1080p2398" frameDuration="1001/24000s" width="1920" height="1080"/>
+        <asset id="r2" name="Dialogue" start="0s" duration="240000/24000s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">
+            <media-rep kind="original-media" src="file:///tmp/doza-test/dialogue.wav"/>
+        </asset>
+    </resources>
+    <library location="file:///tmp/doza-test/Library.fcpbundle/">
+        <event name="Sync Event">
+            <project name="Test Sync Project - Doza Notes">
+                <sequence format="r1" duration="240000/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+                    <spine>
+                        <sync-clip offset="0s" duration="240000/24000s" name="sync-clip">
+                            <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                            <sync-source sourceID="storyline">
+                                <audio-role-source role="dialogue.dialogue-1" active="1"/>
+                            </sync-source>
+                            <marker start="48048/24000s" duration="1001/24000s" value="Hook" completed="1"/>
+                            <marker start="144144/24000s" duration="1001/24000s" value="Beat"/>
+                            <marker start="204204/24000s" duration="1001/24000s" value="Followup?" completed="0" note="check"/>
+                        </sync-clip>
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+
+</fcpxml>

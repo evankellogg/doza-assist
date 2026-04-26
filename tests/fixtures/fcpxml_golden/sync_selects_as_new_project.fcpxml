@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+
+<fcpxml version="1.14">
+    <resources>
+        <format id="r1" name="FFVideoFormat1080p2398" frameDuration="1001/24000s" width="1920" height="1080"/>
+        <asset id="r2" name="Dialogue" start="0s" duration="240000/24000s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">
+            <media-rep kind="original-media" src="file:///tmp/doza-test/dialogue.wav"/>
+        </asset>
+    </resources>
+    <library location="file:///tmp/doza-test/Library.fcpbundle/">
+        <event name="Doza Sync Event">
+            <project name="Doza Selects (Sync)">
+                <sequence format="r1" duration="144144/24000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+                    <spine>
+                        <sync-clip offset="0s" duration="72072/24000s" name="Hook" start="48048/24000s">
+                            <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                            <sync-source sourceID="storyline">
+                                <audio-role-source role="dialogue.dialogue-1" active="1"/>
+                            </sync-source>
+                        </sync-clip>
+                        <sync-clip offset="72072/24000s" duration="48048/24000s" name="Beat" start="144144/24000s">
+                            <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                            <sync-source sourceID="storyline">
+                                <audio-role-source role="dialogue.dialogue-1" active="1"/>
+                            </sync-source>
+                        </sync-clip>
+                        <sync-clip offset="120120/24000s" duration="24024/24000s" name="Followup?" start="204204/24000s">
+                            <note>check</note>
+                            <asset-clip ref="r2" offset="0s" duration="240000/24000s" audioRole="dialogue"/>
+                            <sync-source sourceID="storyline">
+                                <audio-role-source role="dialogue.dialogue-1" active="1"/>
+                            </sync-source>
+                        </sync-clip>
+                    </spine>
+                </sequence>
+            </project>
+        </event>
+    </library>
+</fcpxml>
